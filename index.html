@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gebrim Semana 02</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,300..500;1,62.5..100,300..500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE material aprovado para a equipe: claro, calmo, fácil de baixar
+   IDEA a pasta de entrega de um lookbook, organizada por matéria e formato
+   PICTURE o feed da semana em grade, como o perfil vai ficar
+   COLOUR cinza-claro Gebrim, café, marrom do logo; à noite, café profundo
+   TYPE Noto Serif Display (fonte do portfólio Gebrim) + Inter
+   LAYOUT topo com downloads; feed e calendário; matérias com Posts, Carrossel e Stories */
+:root{color-scheme:light dark;
+--bg:light-dark(#EDEBE9,#15100D);--sup:light-dark(#F7F5F2,#1F1814);--ink:light-dark(#211814,#F1EAE2);--sub:light-dark(#6E645D,#B9ACA1);
+--ac:light-dark(#805B44,#CFA586);--linha:light-dark(rgba(33,24,20,.14),rgba(241,234,226,.14));--ok:light-dark(#3F5B3A,#9CC08F);
+--serif:"Noto Serif Display",Didot,Georgia,serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:300;font-stretch:72%;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}
+h1 em{font-style:italic}
+h2{font-size:clamp(32px,4vw,46px)}
+h3{font-size:26px;color:var(--sub);margin:34px 0 4px}
+h4{font-size:28px;margin-bottom:10px}
+.marca{display:flex;align-items:center;gap:14px;color:var(--sub);font-size:14px}
+.marca img{height:38px;width:auto}
+.lead{margin:14px 0 0;color:var(--sub);max-width:62ch}
+.baixar{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-size:15px;font-weight:500;white-space:nowrap;text-decoration:none;cursor:pointer}
+.btn.leve{background:transparent;color:var(--ink);border-color:var(--linha)}
+.btn:focus-visible,.nav:focus-visible,.filtros button:focus-visible,.copiar:focus-visible,.pags a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.btn small{font-weight:400;opacity:.7}
+.abre{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+.feed{background:var(--sup);border:1px solid var(--linha);border-radius:22px;padding:18px}
+.feed-top{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);padding:2px 4px 14px;gap:12px}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.grade a{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--linha)}
+.grade img{width:100%;height:100%;object-fit:cover}
+.grade span{position:absolute;left:8px;bottom:8px;font-size:12px;background:rgba(21,16,13,.72);color:#F1EAE2;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.cal{list-style:none;margin:0;padding:0}
+.cal li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--linha)}
+.cal li:last-child{border-bottom:1px solid var(--linha)}
+.cal .d{font-family:var(--serif);font-stretch:72%;font-size:24px;line-height:1.1;white-space:nowrap}
+.cal a{text-decoration:none;display:block;padding:2px 0}
+.cal a:hover{color:var(--ac)}
+.cal small{color:var(--sub);font-size:13px}
+.filtros{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--linha)}
+.filtros .wrap{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px)}
+.filtros button{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--linha);background:transparent;cursor:pointer;white-space:nowrap;font-size:14px}
+.filtros button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tema+.tema{border-top:1px solid var(--linha)}
+.tema-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.tema-top p{color:var(--sub);margin:10px 0 0;max-width:62ch}
+.grupo[hidden],.peca[hidden]{display:none}
+.peca{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);padding:26px 0 34px;border-bottom:1px solid var(--linha)}
+.vis{position:relative}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;border-radius:14px;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.trilho figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.trilho img{width:100%;height:auto;border-radius:14px;background:var(--linha)}
+.vis.story .trilho{max-width:360px}
+.vis-ctl{display:flex;align-items:center;gap:10px;margin-top:12px}
+.nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--linha);background:var(--sup);cursor:pointer;font-size:18px}
+.cont{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:5px 13px;border:1px solid var(--linha);border-radius:999px;font-size:13px;white-space:nowrap;background:var(--sup)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.conceito{margin:0 0 16px;color:var(--sub)}
+.leg{background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:16px 18px 14px}
+.leg-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;font-size:13px;color:var(--sub)}
+.leg pre{margin:0;white-space:pre-wrap;font:15px/1.6 var(--sans);overflow-wrap:anywhere}
+.copiar{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--linha);background:transparent;cursor:pointer;font-size:13px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.pags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px;color:var(--sub);align-items:center}
+.pags a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;border:1px solid var(--linha);border-radius:10px;text-decoration:none;color:var(--ink)}
+footer{border-top:1px solid var(--linha);color:var(--sub);font-size:14px}
+footer pre{font:13px/1.6 ui-monospace,Menlo,monospace;background:var(--sup);border:1px solid var(--linha);border-radius:12px;padding:14px 16px;overflow-x:auto;color:var(--ink)}
+@media(max-width:860px){.abre,.peca{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cal li{grid-template-columns:5.6em minmax(0,1fr);gap:10px}.cal .d{font-size:20px}.feed{padding:12px}.feed-top span:last-child{display:none}.vis.story .trilho{max-width:100%}}
+@media(prefers-reduced-motion:no-preference){.trilho{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="marca"><img src="img/monograma.png" alt="Gebrim" width="58" height="38">Gebrim Distribuidora · @mirragebrim</div>
+  <h1 style="margin-top:22px">Semana 02<br><em>07 a 13 de dezembro</em></h1>
+  <p class="lead">Conteúdos aprovados, prontos para publicar. Cada arte tem a legenda pronta para copiar e o arquivo em tamanho final para baixar. Organizado por matéria e, dentro de cada uma, por Posts, Carrossel e Stories.</p>
+  <div class="baixar" id="baixar"></div>
+  <div class="abre">
+   <div class="feed" aria-label="Prévia do feed da semana">
+    <div class="feed-top"><span>@mirragebrim · como o feed fica</span><span>do mais novo ao mais antigo</span></div>
+    <div class="grade" id="grade"></div>
+   </div>
+   <div>
+    <h2 style="font-size:34px;margin-bottom:14px">Calendário</h2>
+    <ul class="cal" id="cal"></ul>
+   </div>
+  </div>
+ </div>
+</header>
+<nav class="filtros" aria-label="Filtrar por formato"><div class="wrap" id="filtros"></div></nav>
+<main id="temas"></main>
+<footer class="band"><div class="wrap">
+ <strong style="color:var(--ink)">Como as pastas estão organizadas</strong>
+ <pre>semana-02/
+  1 — Body Splash/            Posts · Carrossel · Stories · Legendas.txt
+  2 — Maison Visage no ROM Concept/
+  3 — Natal/
+  4 — Complementar/
+  Legendas — Semana 02.docx</pre>
+ <p>Posts e carrosséis em 1080 × 1350; stories em 1080 × 1920. Nenhuma arte mostra preço.</p>
+</div></footer>
+<script type="application/json" id="dados">{"temas": [{"id": "bs", "pasta": "1 — Body Splash", "curto": "Body Splash", "desc": "Campanha de dezembro: a caixa World Essences como presente do Combo de Luxo Mirra e Maison Visage.", "zip": "downloads/gebrim-semana-02-body-splash.zip", "tamanho": "12 MB"}, {"id": "rom", "pasta": "2 — Maison Visage no ROM Concept", "curto": "Maison Visage no ROM Concept", "desc": "A marca dentro de um salão de referência, e a ponte para Brasília pela Gebrim.", "zip": "downloads/gebrim-semana-02-rom-concept.zip", "tamanho": "4 MB"}, {"id": "nt", "pasta": "3 — Natal", "curto": "Natal", "desc": "Presentes, cuidado e a campanha de Natal das marcas, sem enfeites caricatos.", "zip": "downloads/gebrim-semana-02-natal.zip", "tamanho": "7 MB"}, {"id": "cp", "pasta": "4 — Complementar", "curto": "Complementar", "desc": "Conteúdo educativo no formato das ideias da equipe.", "zip": "downloads/gebrim-semana-02-complementar.zip", "tamanho": "2 MB"}], "pecas": [{"id": "bs-c", "tema": "bs", "formato": "Carrossel", "nome": "Carrossel World Essences", "info": "6 páginas · 1080 × 1350", "dia": "Qua 09/12", "slides": ["bs-c1-capa", "bs-c2-toscana", "bs-c3-lamante", "bs-c4-parisian", "bs-c5-combo", "bs-c6-fechamento"], "conceito": "Primeiro o desejo, depois a condição: a caixa sob o lustre, uma página para cada essência com o nome e a assinatura do rótulo (seduction, sensuality, elegance), a página do combo e o fechamento com a chamada.", "legenda": "Três essências, um só presente.\n\nA World Essences Collection, da Maison Visage, reúne três body splash: Toscana (seduction), L’amante (sensuality) e Parisian (elegance).\n\nNeste dezembro, ela é o presente da nossa campanha: na compra do Combo de Luxo Mirra e Maison Visage, a caixa vem junto. Arraste para ver o que faz parte do combo.\n\nFale com a nossa equipe pelo direct e consulte a condição.\n\n#maisonvisage #mirracosmeticos #bodysplash #profissionaldabeleza #brasilia", "arquivos": [{"png": "semana-02/1 — Body Splash/Carrossel/01 — Capa.png", "prev": "prev/bs-c1-capa.jpg", "nome": "01 — Capa.png", "w": 1080, "h": 1350}, {"png": "semana-02/1 — Body Splash/Carrossel/02 — Toscana.png", "prev": "prev/bs-c2-toscana.jpg", "nome": "02 — Toscana.png", "w": 1080, "h": 1350}, {"png": "semana-02/1 — Body Splash/Carrossel/03 — L'amante.png", "prev": "prev/bs-c3-lamante.jpg", "nome": "03 — L'amante.png", "w": 1080, "h": 1350}, {"png": "semana-02/1 — Body Splash/Carrossel/04 — Parisian.png", "prev": "prev/bs-c4-parisian.jpg", "nome": "04 — Parisian.png", "w": 1080, "h": 1350}, {"png": "semana-02/1 — Body Splash/Carrossel/05 — Combo de Luxo.png", "prev": "prev/bs-c5-combo.jpg", "nome": "05 — Combo de Luxo.png", "w": 1080, "h": 1350}, {"png": "semana-02/1 — Body Splash/Carrossel/06 — Fechamento.png", "prev": "prev/bs-c6-fechamento.jpg", "nome": "06 — Fechamento.png", "w": 1080, "h": 1350}], "zip": "downloads/carrossel-body-splash.zip"}, {"id": "bs-a", "tema": "bs", "formato": "Post", "nome": "Post A · Campanha", "info": "1080 × 1350", "dia": "Sex 11/12", "slides": ["bs-a-campanha"], "conceito": "Resume a campanha: a caixa em primeiro plano e a condição numa faixa discreta. Sem preço e sem selo de promoção.", "legenda": "Três essências, um presente.\n\nNa compra do Combo de Luxo Mirra e Maison Visage, você ganha a caixa World Essences Collection com 3 body splash: Parisian, Toscana e L’amante.\n\nUma condição especial de dezembro para abastecer o salão com as duas marcas. Consulte a nossa equipe pelo direct.\n\n#maisonvisage #mirracosmeticos #bodysplash #profissionaldabeleza #brasilia", "arquivos": [{"png": "semana-02/1 — Body Splash/Posts/Post A — Campanha.png", "prev": "prev/bs-a-campanha.jpg", "nome": "Post A — Campanha.png", "w": 1080, "h": 1350}]}, {"id": "bs-b", "tema": "bs", "formato": "Post", "nome": "Post B · Versão clara", "info": "1080 × 1350", "dia": "Sex 11/12", "slides": ["bs-b-versao-clara"], "conceito": "A mesma mensagem em versão diurna, sobre cetim, para alternar fotos escuras e claras no feed.", "legenda": "Parisian, Toscana e L’amante: as três brumas perfumadas da World Essences Collection, da Maison Visage, reunidas numa caixa que já nasce presente.\n\nNeste dezembro, ela acompanha o Combo de Luxo Mirra e Maison Visage. Fale com a nossa equipe e consulte a condição especial.\n\n#maisonvisage #bodysplash #presentedenatal #brasilia", "arquivos": [{"png": "semana-02/1 — Body Splash/Posts/Post B — Versão clara.png", "prev": "prev/bs-b-versao-clara.jpg", "nome": "Post B — Versão clara.png", "w": 1080, "h": 1350}]}, {"id": "bs-s1", "tema": "bs", "formato": "Story", "nome": "Story 1 · Enquete das essências", "info": "1080 × 1920", "dia": "Seg 07/12", "slides": ["bs-s1-enquete"], "conceito": "Aquece a campanha antes do post.", "legenda": "Sem legenda. Adicionar a figurinha de enquete com Toscana, L’amante e Parisian sobre a mesa.", "arquivos": [{"png": "semana-02/1 — Body Splash/Stories/Story 1 — Enquete das essências.png", "prev": "prev/bs-s1-enquete.jpg", "nome": "Story 1 — Enquete das essências.png", "w": 1080, "h": 1920}]}, {"id": "bs-s2", "tema": "bs", "formato": "Story", "nome": "Story 2 · Campanha", "info": "1080 × 1920", "dia": "Sex 11/12", "slides": ["bs-s2-campanha"], "conceito": "Apoio ao post da campanha.", "legenda": "Sem legenda. Adicionar a figurinha de mensagem (Fale com a equipe) na área escura acima da caixa.", "arquivos": [{"png": "semana-02/1 — Body Splash/Stories/Story 2 — Campanha.png", "prev": "prev/bs-s2-campanha.jpg", "nome": "Story 2 — Campanha.png", "w": 1080, "h": 1920}]}, {"id": "rom-b", "tema": "rom", "formato": "Carrossel", "nome": "Carrossel ROM Concept", "info": "4 páginas · 1080 × 1350", "dia": "Ter 08/12", "slides": ["rom-b1-capa", "rom-b2-luxury", "rom-b3-evento", "rom-b4-gebrim"], "conceito": "Autoridade por associação: o logo no espelho, a linha Luxury na bancada, a placa no Camarote do ROM e a ponte para Brasília pela Gebrim.", "legenda": "Quando o salão é referência, a escolha dos produtos também é.\n\nA Maison Visage esteve no ROM Concept: no espelho, na bancada com a linha Luxury e no Camarote do ROM, a confraternização de fim de ano do salão.\n\nEm Brasília, a Maison Visage chega ao seu salão pela Gebrim. Fale com a nossa equipe e conheça a linha.\n\n@rom.concept @rom.iguatemi @maisonvisageoficial", "arquivos": [{"png": "semana-02/2 — Maison Visage no ROM Concept/Carrossel/01 — Capa.png", "prev": "prev/rom-b1-capa.jpg", "nome": "01 — Capa.png", "w": 1080, "h": 1350}, {"png": "semana-02/2 — Maison Visage no ROM Concept/Carrossel/02 — Linha Luxury.png", "prev": "prev/rom-b2-luxury.jpg", "nome": "02 — Linha Luxury.png", "w": 1080, "h": 1350}, {"png": "semana-02/2 — Maison Visage no ROM Concept/Carrossel/03 — Camarote do ROM.png", "prev": "prev/rom-b3-evento.jpg", "nome": "03 — Camarote do ROM.png", "w": 1080, "h": 1350}, {"png": "semana-02/2 — Maison Visage no ROM Concept/Carrossel/04 — Gebrim em Brasília.png", "prev": "prev/rom-b4-gebrim.jpg", "nome": "04 — Gebrim em Brasília.png", "w": 1080, "h": 1350}], "zip": "downloads/carrossel-rom-concept.zip"}, {"id": "rom-a", "tema": "rom", "formato": "Post", "nome": "Post · Onde a referência acontece", "info": "1080 × 1350", "dia": "Ter 08/12", "slides": ["rom-a-post"], "conceito": "A mesma mensagem em post único, com duas fotos do ROM lado a lado.", "legenda": "Quando o salão é referência, a escolha dos produtos também é.\n\nA Maison Visage esteve no ROM Concept, um dos grandes nomes da beleza profissional. Em Brasília, ela chega ao seu salão pela Gebrim.\n\nFale com a nossa equipe e conheça a linha.\n\n@rom.concept @rom.iguatemi @maisonvisageoficial", "arquivos": [{"png": "semana-02/2 — Maison Visage no ROM Concept/Posts/Post — Onde a referência acontece.png", "prev": "prev/rom-a-post.jpg", "nome": "Post — Onde a referência acontece.png", "w": 1080, "h": 1350}]}, {"id": "rom-s1", "tema": "rom", "formato": "Story", "nome": "Story · ROM Concept", "info": "1080 × 1920", "dia": "Seg 07/12", "slides": ["rom-s1-story"], "conceito": "Publicar logo, enquanto o assunto é recente.", "legenda": "Sem legenda. Marcar @rom.concept, @rom.iguatemi e @maisonvisageoficial com figurinhas de menção abaixo do título.", "arquivos": [{"png": "semana-02/2 — Maison Visage no ROM Concept/Stories/Story — ROM Concept.png", "prev": "prev/rom-s1-story.jpg", "nome": "Story — ROM Concept.png", "w": 1080, "h": 1920}]}, {"id": "nt-c", "tema": "nt", "formato": "Carrossel", "nome": "Carrossel Guia de presentes", "info": "6 páginas · 1080 × 1350", "dia": "Sáb 12/12", "slides": ["nt-c1-capa", "nt-c2-world-essences", "nt-c3-elixir", "nt-c4-elements", "nt-c5-presente", "nt-c6-fechamento"], "conceito": "Capa com a campanha de Natal das marcas e cada presente em papel claro, como foto impressa com etiqueta.", "legenda": "Presentes de Natal para quem vive a beleza.\n\nSeparamos sugestões para presentear as clientes do salão: a caixa World Essences, da Maison Visage, o Elixir Gold e a linha Elements, da Mirra, e uma fragrância Maison Visage para quem merece um presente especial.\n\nFale com a nossa equipe pelo direct e monte a seleção do seu salão.\n\n#presentedenatal #maisonvisage #mirracosmeticos #salaodebeleza #brasilia", "arquivos": [{"png": "semana-02/3 — Natal/Carrossel/01 — Capa.png", "prev": "prev/nt-c1-capa.jpg", "nome": "01 — Capa.png", "w": 1080, "h": 1350}, {"png": "semana-02/3 — Natal/Carrossel/02 — World Essences.png", "prev": "prev/nt-c2-world-essences.jpg", "nome": "02 — World Essences.png", "w": 1080, "h": 1350}, {"png": "semana-02/3 — Natal/Carrossel/03 — Elixir Gold.png", "prev": "prev/nt-c3-elixir.jpg", "nome": "03 — Elixir Gold.png", "w": 1080, "h": 1350}, {"png": "semana-02/3 — Natal/Carrossel/04 — Linha Elements.png", "prev": "prev/nt-c4-elements.jpg", "nome": "04 — Linha Elements.png", "w": 1080, "h": 1350}, {"png": "semana-02/3 — Natal/Carrossel/05 — Fragrância Maison Visage.png", "prev": "prev/nt-c5-presente.jpg", "nome": "05 — Fragrância Maison Visage.png", "w": 1080, "h": 1350}, {"png": "semana-02/3 — Natal/Carrossel/06 — Fechamento.png", "prev": "prev/nt-c6-fechamento.jpg", "nome": "06 — Fechamento.png", "w": 1080, "h": 1350}], "zip": "downloads/carrossel-natal.zip"}, {"id": "nt-a", "tema": "nt", "formato": "Post", "nome": "Post A · Presentear é cuidar", "info": "1080 × 1350", "dia": "Qui 10/12", "slides": ["nt-a-presentear"], "conceito": "O gesto de entregar o presente, com o texto numa faixa clara da Gebrim.", "legenda": "Presentear também é cuidar.\n\nNeste Natal, o cuidado que começa na cadeira do salão pode continuar como presente: um body splash, um óleo de finalização, um tratamento para usar em casa.\n\nFale com a nossa equipe e monte os presentes das suas clientes.\n\n#natal #presentedenatal #salaodebeleza #profissionaldabeleza #brasilia", "arquivos": [{"png": "semana-02/3 — Natal/Posts/Post A — Presentear é cuidar.png", "prev": "prev/nt-a-presentear.jpg", "nome": "Post A — Presentear é cuidar.png", "w": 1080, "h": 1350}]}, {"id": "nt-b", "tema": "nt", "formato": "Post", "nome": "Post B · Elixir Gold", "info": "1080 × 1350", "dia": "Dom 13/12", "slides": ["nt-b-elixir"], "conceito": "O produto da campanha de Natal em close, com o título sobre o cabelo escuro.", "legenda": "O último toque antes da festa.\n\nElixir Gold, da Mirra, para finalizar os atendimentos de fim de ano. Peça o seu com a nossa equipe pelo direct.\n\n#mirracosmeticos #elixirgold #natal #salaodebeleza", "arquivos": [{"png": "semana-02/3 — Natal/Posts/Post B — Elixir Gold.png", "prev": "prev/nt-b-elixir.jpg", "nome": "Post B — Elixir Gold.png", "w": 1080, "h": 1350}]}, {"id": "nt-s1", "tema": "nt", "formato": "Story", "nome": "Story · Enquete de Natal", "info": "1080 × 1920", "dia": "Qui 10/12", "slides": ["nt-s1-enquete"], "conceito": "Pergunta simples para abrir conversa sobre presentes.", "legenda": "Sem legenda. Adicionar a figurinha de enquete (Sim / Ainda não) na área do laço, acima do produto.", "arquivos": [{"png": "semana-02/3 — Natal/Stories/Story — Enquete de Natal.png", "prev": "prev/nt-s1-enquete.jpg", "nome": "Story — Enquete de Natal.png", "w": 1080, "h": 1920}]}, {"id": "cp-s1", "tema": "cp", "formato": "Story", "nome": "Story · Elixir Gold", "info": "1080 × 1920", "dia": "Dom 13/12", "slides": ["cp-s1-elixir"], "conceito": "Formato pergunta + produto ideal, com a foto oficial de Natal.", "legenda": "Sem legenda. Pode vir seguido de um story com a figurinha de mensagem para pedidos.", "arquivos": [{"png": "semana-02/4 — Complementar/Stories/Story — Elixir Gold.png", "prev": "prev/cp-s1-elixir.jpg", "nome": "Story — Elixir Gold.png", "w": 1080, "h": 1920}]}], "dias": ["Seg 07/12", "Ter 08/12", "Qua 09/12", "Qui 10/12", "Sex 11/12", "Sáb 12/12", "Dom 13/12"], "zipTudo": {"arquivo": "downloads/gebrim-semana-02-completa.zip", "tamanho": "25 MB"}}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('dados').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=p=>p.split('/').map(encodeURIComponent).join('/');
+const T=Object.fromEntries(D.temas.map(t=>[t.id,t]));
+document.getElementById('baixar').innerHTML=`<a class="btn" href="${url(D.zipTudo.arquivo)}" download>Baixar tudo <small>.zip · ${esc(D.zipTudo.tamanho)}</small></a>`+D.temas.map(t=>`<a class="btn leve" href="${url(t.zip)}" download>${esc(t.curto)} <small>.zip · ${esc(t.tamanho)}</small></a>`).join('');
+const feedOrdem=['nt-b','nt-c','bs-a','nt-a','bs-c','rom-b'];
+document.getElementById('grade').innerHTML=feedOrdem.map(id=>{const p=D.pecas.find(x=>x.id===id);return `<a href="#${p.id}"><img src="${url(p.arquivos[0].prev)}" alt="${esc(p.nome)}" loading="lazy"><span>${esc(p.dia)}</span></a>`}).join('');
+document.getElementById('cal').innerHTML=D.dias.map(d=>`<li><span class="d">${esc(d)}</span><div>${D.pecas.filter(p=>p.dia===d).map(p=>`<a href="#${p.id}">${esc(p.nome)} <small>· ${esc(T[p.tema].curto)}</small></a>`).join('')}</div></li>`).join('');
+const F=[['todos','Tudo'],['Post','Posts'],['Carrossel','Carrosséis'],['Story','Stories']];
+document.getElementById('filtros').innerHTML=F.map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${k==='todos'}">${n}</button>`).join('');
+const ORD=[['Post','Posts'],['Carrossel','Carrossel'],['Story','Stories']];
+function card(p){const story=p.formato==='Story';const n=p.arquivos.length;
+ const baixa=n>1?`<a class="btn leve" href="${url(p.zip)}" download>Baixar carrossel (.zip)</a>`:`<a class="btn leve" href="${url(p.arquivos[0].png)}" download="${esc(p.arquivos[0].nome)}">Baixar PNG</a>`;
+ return `<article class="peca" id="${p.id}" data-f="${p.formato}">
+ <div class="vis${story?' story':''}"><div class="trilho" tabindex="0" aria-label="${esc(p.nome)}">${p.arquivos.map((a,i)=>`<figure><img src="${url(a.prev)}" alt="${esc(p.nome)}, página ${i+1}" width="${a.w}" height="${a.h}" loading="lazy"></figure>`).join('')}</div>
+  ${n>1?`<div class="vis-ctl"><button class="nav" type="button" data-dir="-1" aria-label="Página anterior">‹</button><button class="nav" type="button" data-dir="1" aria-label="Próxima página">›</button><span class="cont" data-cont>1 / ${n}</span></div>`:''}</div>
+ <div class="info"><h4>${esc(p.nome)}</h4>
+  <div class="meta"><span class="chip ok"><i class="dot"></i>Aprovado</span><span class="chip">${esc(p.info)}</span><span class="chip">${esc(p.dia)}</span></div>
+  <p class="conceito">${esc(p.conceito)}</p>
+  <div class="leg"><div class="leg-top"><span>Legenda</span><button class="copiar" type="button" data-copiar>Copiar</button></div><pre>${esc(p.legenda)}</pre></div>
+  <div class="acoes">${baixa}</div>
+  ${n>1?`<div class="pags">Páginas: ${p.arquivos.map((a,i)=>`<a href="${url(a.png)}" download="${esc(a.nome)}" aria-label="Baixar página ${i+1}">${i+1}</a>`).join('')}</div>`:''}
+ </div></article>`}
+document.getElementById('temas').innerHTML=D.temas.map(t=>{const ps=D.pecas.filter(p=>p.tema===t.id);
+ return `<section class="tema band" id="tema-${t.id}"><div class="wrap"><div class="tema-top"><div><h2>${esc(t.curto)}</h2><p>${esc(t.desc)}</p></div><a class="btn leve" href="${url(t.zip)}" download>Baixar ${esc(t.curto)} (.zip)</a></div>
+ ${ORD.map(([f,nome])=>{const g=ps.filter(p=>p.formato===f);return g.length?`<div class="grupo" data-g="${f}"><h3>${nome}</h3>${g.map(card).join('')}</div>`:''}).join('')}</div></section>`}).join('');
+document.getElementById('temas').addEventListener('click',async ev=>{const art=ev.target.closest('.peca');if(!art)return;
+ const nav=ev.target.closest('.nav');if(nav){const t=art.querySelector('.trilho');t.scrollTo({left:t.scrollLeft+Number(nav.dataset.dir)*t.clientWidth});return}
+ const cp=ev.target.closest('[data-copiar]');if(cp){const p=D.pecas.find(x=>x.id===art.id);try{await navigator.clipboard.writeText(p.legenda);cp.textContent='Copiada'}catch(e){const r=document.createRange();r.selectNodeContents(art.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='Selecionada'}setTimeout(()=>cp.textContent='Copiar',2200)}});
+document.querySelectorAll('.trilho').forEach(t=>{const c=t.closest('.peca').querySelector('[data-cont]');if(!c)return;const n=t.children.length;
+ t.addEventListener('scroll',()=>{c.textContent=`${Math.round(t.scrollLeft/t.clientWidth)+1} / ${n}`},{passive:true});
+ t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();t.scrollTo({left:t.scrollLeft+(e.key==='ArrowRight'?1:-1)*t.clientWidth})}})});
+document.getElementById('filtros').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
+ document.querySelectorAll('#filtros button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ document.querySelectorAll('.grupo').forEach(g=>g.hidden=!(f==='todos'||g.dataset.g===f))});
+}
+</script>
+</body>
+</html>
